@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bklee-droid/truststile",
+  "title": "TrustStile",
+  "description": "Pre-payment risk checks for AI agents paying with x402: sanctions, payTo swaps, 1-2 hop exposure.",
+  "repository": {
+    "url": "https://github.com/bklee-droid/truststile",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/bklee-droid/truststile",
+  "version": "0.3.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://trust-api-production-e5d50853.up.railway.app/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Optional free TrustStile API key (pip install truststile; truststile signup). Without it, calls are anonymous and rate limited.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -9,3 +9,8 @@ build/
 spend.json
 .env
 *.env
+
+# MCP registry publisher (binary and login tokens)
+mcp-publisher.exe
+mcp-publisher.tar.gz
+.mcpregistry_*
