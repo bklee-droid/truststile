@@ -5,14 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "truststile"
 version = "0.2.0"
-description = "Spending guardrails and pre-payment risk checks for AI agents (x402-ready)."
+description = "Pre-payment risk checks and spending limits for AI agents paying with x402: sanctions screening, payee checks, guardrails."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "TrustStile authors" }]
 dependencies = ["httpx>=0.27"]
-keywords = ["x402", "ai-agents", "payments", "fraud", "guardrails", "usdc", "base", "agent-payments"]
+keywords = ["x402", "ai-agents", "agent-payments", "payments", "spending-limits", "guardrails", "sanctions", "ofac", "aml", "fraud", "payment-security", "usdc", "base"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",

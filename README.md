@@ -2,7 +2,9 @@
 
 [![PyPI](https://img.shields.io/pypi/v/truststile.svg)](https://pypi.org/project/truststile/) [![Python](https://img.shields.io/pypi/pyversions/truststile.svg)](https://pypi.org/project/truststile/) [![tests](https://github.com/bklee-droid/truststile/actions/workflows/tests.yml/badge.svg)](https://github.com/bklee-droid/truststile/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Spending guardrails and pre-payment risk checks for AI agents.** Works with x402 in one line.
+**Free pre-payment risk checks and spending limits for AI agents that pay with x402.**
+
+TrustStile is an open-source Python SDK that checks the payee (the x402 `payTo` wallet) before your agent signs a payment: OFAC and UK sanctions lists, 1–2 hop exposure to sanctioned or blocked wallets, payTo address swaps and a community blocklist, plus local per-payment and daily spending limits. It adds one line to the official x402 client and never touches your private key. Free API key.
 
 ![TrustStile demo: pays an established wallet, allows a new wallet only small payments, blocks a token contract, your blocklist and over-limit payments](docs/demo.gif)
 
