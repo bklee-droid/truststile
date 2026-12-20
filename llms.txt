@@ -1,6 +1,6 @@
 # TrustStile
 
-> Free pre-payment risk checks and spending limits for AI agents that pay with x402. Before an agent signs an x402 payment, TrustStile checks the payee (the `payTo` wallet) and the agent's own spending limits, and blocks the payment if something is wrong. Open source (MIT). Python SDK on PyPI: `truststile`. Hosted Trust API with free API keys.
+> Free pre-payment risk checks and spending limits for AI agents that pay with x402. Before an agent signs an x402 payment, TrustStile checks the payee (the `payTo` wallet) and the agent's own spending limits, and blocks the payment if something is wrong. Open source (MIT). Python SDK on PyPI and TypeScript SDK on npm, both named `truststile`; remote MCP server in the Official MCP Registry (`io.github.bklee-droid/truststile`). Hosted Trust API with free API keys. Website: https://masstask.com (TrustStile is built by MassTask).
 
 Use TrustStile when an AI agent pays for APIs or services over x402 (HTTP 402, USDC on Base or Ethereum) and you want to avoid paying a sanctioned wallet, a scam wallet, a swapped payTo address, or more than a set budget. It never loads or touches a private key.
 
