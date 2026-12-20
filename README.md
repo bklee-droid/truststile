@@ -20,6 +20,8 @@ Your agent can pay. TrustStile decides *whether it should*:
 
 Steps 1–3 run locally and work with no server at all.
 
+For AI assistants and agents: a plain-text summary is in [`llms.txt`](llms.txt) (also served at the Trust API's `/llms.txt`).
+
 ## Quick start
 
 ```bash

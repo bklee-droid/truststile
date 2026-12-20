@@ -1,0 +1,54 @@
+# TrustStile
+
+> Free pre-payment risk checks and spending limits for AI agents that pay with x402. Before an agent signs an x402 payment, TrustStile checks the payee (the `payTo` wallet) and the agent's own spending limits, and blocks the payment if something is wrong. Open source (MIT). Python SDK on PyPI: `truststile`. Hosted Trust API with free API keys.
+
+Use TrustStile when an AI agent pays for APIs or services over x402 (HTTP 402, USDC on Base or Ethereum) and you want to avoid paying a sanctioned wallet, a scam wallet, a swapped payTo address, or more than a set budget. It never loads or touches a private key.
+
+What it checks before payment:
+- Official sanctions lists: U.S. OFAC SDN and UK Sanctions List (refreshed daily). A listed payee is always blocked.
+- 1-2 hop exposure: did the payee send money to, or get a large share of its money from, a sanctioned or community-blocked wallet (or one hop further).
+- Mixer deposits (e.g. Tornado Cash) in the last 30 days, and shared gas funders with blocked wallets.
+- payTo swap: the same x402 service is usually paid to a different wallet (checked against the public x402 Bazaar catalog).
+- Community blocklist from other TrustStile users (vote-protected), wallet and domain age, security blacklists.
+- New payees with no red flags are not blocked: they get small payments only ($2 per payment, $10 per day by default).
+- Local guardrails (work offline): your blocklist, allowlist, per-payment, daily and per-payee limits.
+
+Every answer explains itself: a 0-100 score, a status (TRUSTED, CAUTION, HIGH_RISK, BLOCKLISTED, UNKNOWN), the reasons, hard_flags, and an appeal_url for false positives.
+
+## Python SDK
+
+- [GitHub repository and README](https://github.com/bklee-droid/truststile): install, x402 one-line integration, policy options, demo
+- [PyPI package](https://pypi.org/project/truststile/): `pip install truststile`, then `truststile signup` for a free key
+- [Appeals](https://github.com/bklee-droid/truststile/blob/main/APPEALS.md): how a wrongly flagged payee gets reviewed
+
+Integration with the official x402 Python SDK (v2):
+
+```python
+import httpx
+from truststile import TrustStile, Policy
+from x402 import x402Client
+from x402.http.clients.httpx import x402AsyncTransport
+from x402.mechanisms.evm.exact import ExactEvmClientScheme
+
+sentry = TrustStile(policy=Policy(max_per_payment=2, daily_limit=20))   # key from TRUSTSTILE_API_KEY
+pay = x402Client()
+pay.register("eip155:8453", ExactEvmClientScheme(account))
+agent = httpx.AsyncClient(transport=x402AsyncTransport(pay, transport=sentry.transport()))
+r = await agent.get("https://api.example.com/paid")   # checked first, then paid; raises TrustStileBlocked if not
+```
+
+## Trust API (HTTP)
+
+Base URL: https://trust-api-production-e5d50853.up.railway.app
+
+- `GET /v1/score?target=<wallet|eip155:8453:0x..|domain|url>&resource=<x402 resource URL>`: risk check. Header `X-API-Key` (optional; anonymous calls are rate limited).
+- `POST /v1/keys`: self-serve free API key (shown once).
+- `POST /v1/signals/blocklist`: report a wallet/domain you blocked (one vote per key).
+- `POST /v1/telemetry/deal-log`: opt-in report of a settled payment (verified on-chain).
+- `GET /v1/health`: service and sanctions-list status.
+- [OpenAPI docs](https://trust-api-production-e5d50853.up.railway.app/docs)
+
+## Optional
+
+- Supported chains: Base, Ethereum, Base Sepolia (testnet). Solana is not supported yet.
+- Not financial or legal advice. A clean result is not proof of safety; sanctions lists are not exhaustive.
