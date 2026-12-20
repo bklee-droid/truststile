@@ -14,3 +14,8 @@ spend.json
 mcp-publisher.exe
 mcp-publisher.tar.gz
 .mcpregistry_*
+
+# TypeScript SDK build output
+js/node_modules/
+js/dist/
+_to_delete/

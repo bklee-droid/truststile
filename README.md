@@ -44,6 +44,8 @@ async def main():
 asyncio.run(main())
 ```
 
+**TypeScript / JavaScript:** `npm install truststile`, then `sentry.protect(x402client)` on the official `@x402` client stops a bad payment before it is signed. See [js/README.md](js/README.md).
+
 > Formerly `paysentry` (renamed in 0.2.0 to avoid a clash with an unrelated project). `pip install truststile`.
 
 ## Use it from an AI assistant (MCP)

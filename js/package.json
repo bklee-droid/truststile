@@ -1,0 +1,76 @@
+{
+  "name": "truststile",
+  "version": "0.1.0",
+  "description": "Pre-payment risk checks and spending limits for AI agents paying with x402: sanctions screening, payee checks, guardrails.",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./node": {
+      "types": "./dist/esm/node.d.ts",
+      "import": "./dist/esm/node.js",
+      "require": "./dist/cjs/node.js"
+    }
+  },
+  "bin": {
+    "truststile": "dist/esm/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/fix-cjs.mjs",
+    "test": "npm run build && node --test",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "x402",
+    "ai-agents",
+    "agent-payments",
+    "spending-limits",
+    "guardrails",
+    "sanctions",
+    "ofac",
+    "aml",
+    "payment-security",
+    "usdc",
+    "base",
+    "mcp"
+  ],
+  "author": "TrustStile authors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bklee-droid/truststile.git",
+    "directory": "js"
+  },
+  "homepage": "https://github.com/bklee-droid/truststile/tree/main/js#readme",
+  "bugs": {
+    "url": "https://github.com/bklee-droid/truststile/issues"
+  },
+  "peerDependencies": {
+    "@x402/core": ">=2.23.0"
+  },
+  "peerDependenciesMeta": {
+    "@x402/core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@x402/core": "^2.34.0",
+    "typescript": "^5.6.0"
+  }
+}

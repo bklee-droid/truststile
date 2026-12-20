@@ -49,6 +49,19 @@ Tools:
 Claude Code: `claude mcp add --transport http truststile https://trust-api-production-e5d50853.up.railway.app/mcp`
 Cursor / other clients (mcp.json): `{"mcpServers": {"truststile": {"url": "https://trust-api-production-e5d50853.up.railway.app/mcp"}}}`
 
+## TypeScript / JavaScript SDK
+
+- [npm package](https://www.npmjs.com/package/truststile): `npm install truststile`
+- [TypeScript README](https://github.com/bklee-droid/truststile/blob/main/js/README.md)
+
+```ts
+import { x402Client, wrapFetchWithPayment } from "@x402/fetch";
+import { TrustStile } from "truststile";
+const client = new x402Client().register("eip155:8453", new ExactEvmScheme(account));
+new TrustStile({ policy: { maxPerPayment: 2, dailyLimit: 20 } }).protect(client);  // aborts before signing
+const fetchWithPay = wrapFetchWithPayment(fetch, client);
+```
+
 ## Trust API (HTTP)
 
 Base URL: https://trust-api-production-e5d50853.up.railway.app
