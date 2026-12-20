@@ -46,6 +46,16 @@ asyncio.run(main())
 
 > Formerly `paysentry` (renamed in 0.2.0 to avoid a clash with an unrelated project). `pip install truststile`.
 
+## Use it from an AI assistant (MCP)
+
+TrustStile is also a remote MCP server, so Claude, Cursor and other MCP clients can check a payee before paying, with no install:
+
+```bash
+claude mcp add --transport http truststile https://trust-api-production-e5d50853.up.railway.app/mcp
+```
+
+Or in an `mcp.json`: `{"mcpServers": {"truststile": {"url": "https://trust-api-production-e5d50853.up.railway.app/mcp"}}}`. Tools: `check_payee` (decision `pay`, `pay_with_care`, `small_payments_only` or `block`, with score, reasons and appeal link) and `trust_api_status`. Add `X-API-Key` for your free key's higher limits.
+
 ## Demo
 
 `examples/demo_agent.py` needs no wallet and no key: it asks the Trust API about a few real Base payees and prints PAY or BLOCK. With `--pay URL` and a test wallet it makes a real x402 payment on Base Sepolia through TrustStile.

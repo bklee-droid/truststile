@@ -37,6 +37,18 @@ agent = httpx.AsyncClient(transport=x402AsyncTransport(pay, transport=sentry.tra
 r = await agent.get("https://api.example.com/paid")   # checked first, then paid; raises TrustStileBlocked if not
 ```
 
+## MCP server (for AI agents and assistants)
+
+Remote MCP endpoint (Streamable HTTP): https://trust-api-production-e5d50853.up.railway.app/mcp
+No install. Optional header `X-API-Key: <key>` (or `Authorization: Bearer <key>`); without a key calls are anonymous and rate limited.
+
+Tools:
+- `check_payee(target, amount_usd?, resource?, chain?)`: call before paying an x402 payTo wallet. Returns decision `pay` | `pay_with_care` | `small_payments_only` | `block`, a 0-100 score, reasons, hard_flags and appeal_url. Read-only.
+- `trust_api_status()`: when the sanctions lists and the 1-2 hop data were last updated.
+
+Claude Code: `claude mcp add --transport http truststile https://trust-api-production-e5d50853.up.railway.app/mcp`
+Cursor / other clients (mcp.json): `{"mcpServers": {"truststile": {"url": "https://trust-api-production-e5d50853.up.railway.app/mcp"}}}`
+
 ## Trust API (HTTP)
 
 Base URL: https://trust-api-production-e5d50853.up.railway.app
@@ -46,6 +58,7 @@ Base URL: https://trust-api-production-e5d50853.up.railway.app
 - `POST /v1/signals/blocklist`: report a wallet/domain you blocked (one vote per key).
 - `POST /v1/telemetry/deal-log`: opt-in report of a settled payment (verified on-chain).
 - `GET /v1/health`: service and sanctions-list status.
+- `POST /mcp`: the MCP server above.
 - [OpenAPI docs](https://trust-api-production-e5d50853.up.railway.app/docs)
 
 ## Optional
