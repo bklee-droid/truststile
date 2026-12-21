@@ -7,8 +7,24 @@
     "url": "https://github.com/bklee-droid/truststile",
     "source": "github"
   },
-  "websiteUrl": "https://github.com/bklee-droid/truststile",
-  "version": "0.3.0",
+  "websiteUrl": "https://masstask.com",
+  "icons": [
+    {
+      "src": "https://masstask.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://masstask.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "version": "0.3.1",
   "remotes": [
     {
       "type": "streamable-http",
