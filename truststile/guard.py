@@ -29,7 +29,7 @@ from truststile.policy import Policy, _norm
 from truststile import x402
 
 log = logging.getLogger("truststile")
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 CAIP_TO_CHAIN = {"eip155:8453": "base", "eip155:84532": "base-sepolia", "eip155:1": "ethereum"}
 BUCKETS = [(1, "<1"), (10, "1-10"), (100, "10-100"), (1000, "100-1k"), (10_000, "1k-10k")]
 

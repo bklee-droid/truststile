@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "truststile"
-version = "0.2.0"
+version = "0.2.1"
 description = "Pre-payment risk checks and spending limits for AI agents paying with x402: sanctions screening, payee checks, guardrails."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,7 +28,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/bklee-droid/truststile"
+Homepage = "https://masstask.com"
+Documentation = "https://masstask.com/llms.txt"
 Source = "https://github.com/bklee-droid/truststile"
 Issues = "https://github.com/bklee-droid/truststile/issues"
 Demo = "https://github.com/bklee-droid/truststile/blob/main/examples/demo_agent.py"
