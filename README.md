@@ -1,6 +1,6 @@
 # TrustStile
 
-[![PyPI](https://img.shields.io/pypi/v/truststile.svg)](https://pypi.org/project/truststile/) [![Python](https://img.shields.io/pypi/pyversions/truststile.svg)](https://pypi.org/project/truststile/) [![tests](https://github.com/bklee-droid/truststile/actions/workflows/tests.yml/badge.svg)](https://github.com/bklee-droid/truststile/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/truststile.svg)](https://pypi.org/project/truststile/) [![Python](https://img.shields.io/pypi/pyversions/truststile.svg)](https://pypi.org/project/truststile/) [![tests](https://github.com/bklee-droid/truststile/actions/workflows/tests.yml/badge.svg)](https://github.com/bklee-droid/truststile/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![mcptry](https://mcptry.com/badge/io.github.bklee-droid/truststile)](https://mcptry.com/servers/io.github.bklee-droid/truststile)
 
 **Free pre-payment risk checks and spending limits for AI agents that pay with x402.**
 
