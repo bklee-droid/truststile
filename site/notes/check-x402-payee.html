@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the payee after the 402 arrives, before your agent signs · TrustStile Notes</title>
+<meta name="description" content="An x402 response tells your agent whom to pay. Four checks to run on the payTo wallet before signing, in the order that catches the most.">
+<link rel="canonical" href="https://masstask.com/notes/check-x402-payee">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/notes/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TrustStile by MassTask">
+<meta property="og:title" content="Check the payee after the 402 arrives, before your agent signs">
+<meta property="og:description" content="An x402 response tells your agent whom to pay. Four checks to run on the payTo wallet before signing, in the order that catches the most.">
+<meta property="og:url" content="https://masstask.com/notes/check-x402-payee">
+<meta property="og:image" content="https://masstask.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@truststile">
+<meta name="twitter:title" content="Check the payee after the 402 arrives, before your agent signs">
+<meta name="twitter:description" content="An x402 response tells your agent whom to pay. Four checks to run on the payTo wallet before signing, in the order that catches the most.">
+<meta name="twitter:image" content="https://masstask.com/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Check the payee after the 402 arrives, before your agent signs", "description": "An x402 response tells your agent whom to pay. Four checks to run on the payTo wallet before signing, in the order that catches the most.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "url": "https://masstask.com/notes/check-x402-payee", "image": "https://masstask.com/og.png", "author": {"@type": "Organization", "name": "MassTask", "url": "https://masstask.com/"}, "publisher": {"@type": "Organization", "name": "MassTask", "url": "https://masstask.com/"}, "mainEntityOfPage": "https://masstask.com/notes/check-x402-payee"}</script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="">TrustStile</a>
+<nav><a href="/notes">Notes</a><a href="https://github.com/bklee-droid/truststile">GitHub</a></nav></div></header>
+<main><div class="wrap">
+<div class="kicker">Note</div><h1>Check the payee after the 402 arrives, before your agent signs</h1><div class="meta"><time datetime="2026-12-23">2026-12-23</time> · 1 min read</div>
+<p>In x402, a paid API answers the first request with HTTP 402 and a list of payment requirements: the network, the asset, the amount and <code>payTo</code>, the wallet to pay. Most clients pick a requirement and sign it. Nothing in that step asks whether this wallet should be getting your money.</p>
+<p>That gap matters because the 402 comes from whatever answered the request. A compromised server, a lookalike domain or an injected instruction can all hand your agent a different wallet, and the signature looks exactly like a normal one.</p>
+<p>Four checks, in the order that catches the most for the least work:</p>
+<ul>
+<li><strong>Your own limits.</strong> Per payment, per day, per payee. Local, instant, and they hold even when every other check is fooled.</li>
+<li><strong>Is this the wallet this service normally uses?</strong> A familiar URL asking you to pay an unfamiliar wallet is the clearest sign of a swap.</li>
+<li><strong>Sanctions and exposure.</strong> Is the wallet on the OFAC or UK lists, or one or two hops from one? Did it just send funds into a mixer?</li>
+<li><strong>New payees get small amounts.</strong> Every honest seller starts with a new wallet, so don't block them; cap them until they have history.</li>
+</ul>
+<p>With the TrustStile SDK this runs inside the x402 client hook, before the signature, in one line: <code>sentry.protect(client)</code> in TypeScript or the <code>TrustStileTransport</code> in Python. From Claude or any MCP client, call <code>check_payee</code> with the wallet and the URL.</p>
+<div class="sources"><h2>Sources</h2><ul><li><a href="https://github.com/coinbase/x402">x402 on GitHub (Coinbase)</a></li><li><a href="https://github.com/bklee-droid/truststile">TrustStile README: integration and policy options</a></li></ul></div><div class="cta"><h2>TrustStile</h2>
+<p>Free pre-payment risk checks and spending limits for AI agents that pay with x402.</p>
+<p><code>pip install truststile</code> · <code>npm install truststile</code> · MCP: <code>io.github.bklee-droid/truststile</code></p>
+<p><a href="/">Overview</a> · <a href="https://github.com/bklee-droid/truststile">GitHub</a></p></div>
+</div></main>
+<footer><div class="wrap">© 2026 MassTask. TrustStile is built by MassTask. Notes are short and dated; check the linked sources for updates.</div></footer>
+</body>
+</html>

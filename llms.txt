@@ -74,6 +74,12 @@ Base URL: https://trust-api-production-e5d50853.up.railway.app
 - `POST /mcp`: the MCP server above.
 - [OpenAPI docs](https://trust-api-production-e5d50853.up.railway.app/docs)
 
+## Notes
+
+- [TrustStile Notes](https://masstask.com/notes): one-minute notes on AI agent payment security
+- [4,980 fake agent skills: what it means for agents that can pay](https://masstask.com/notes/fake-agent-skills-x402): the skills.sh LeaderboardCoup campaign and why payment-time checks matter
+- [Check the payee after the 402 arrives, before your agent signs](https://masstask.com/notes/check-x402-payee): four checks on the x402 payTo wallet
+
 ## Optional
 
 - Supported chains: Base, Ethereum, Base Sepolia (testnet). Solana is not supported yet.
