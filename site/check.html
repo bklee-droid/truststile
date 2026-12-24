@@ -66,6 +66,7 @@ h2{font-size:15px;margin:20px 0 8px}
 ul{padding-left:20px;margin:0}li{margin:5px 0;color:var(--muted)}
 li .neg{color:var(--bad)}li .pos{color:var(--ok)}
 .meta{font-size:13px;color:var(--dim);margin-top:16px}
+.vp{margin-top:10px;color:var(--ok);font-weight:600;font-size:15px}.vp span{color:var(--dim);font-weight:400;font-size:13.5px}
 .err{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.35);border-radius:12px;padding:14px;color:#ffb3b3}
 .cta{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:30px;font-size:15px}
 .cta p{margin:0 0 8px}.cta p:last-child{margin:0}
@@ -108,6 +109,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);fon
   <p><strong>Looks OK</strong>: no red flags and some history. <strong>OK, keep amounts modest</strong>: allowed, with some caution. <strong>New wallet: small payments only</strong>: no red flags but little history, so an agent pays at most $2 per payment and $10 a day. <strong>Do not pay</strong>: a real red flag, listed with its reason.</p>
   <h2>What can't this page do?</h2>
   <p>It can't catch a swapped payTo address, because that needs the service URL and the agent's payment history; the SDKs and the MCP server do that. A clean result is not proof that a wallet is safe, and these are risk signals, not legal or financial advice.</p>
+  <h2>I sell over x402. How do I get "Verified payee"?</h2>
+  <p>Publish your payout wallets at <code>/.well-known/x402-payees.json</code> on your domain, each signed by its wallet, and ask TrustStile to read it. Agents that pay your domain then accept your wallet without the new-wallet limit, and a swapped payTo is blocked. <a href="https://github.com/bklee-droid/truststile/blob/main/docs/verified-payees.md">How to set it up</a> (about 5 minutes).</p>
   <h2>My wallet is flagged by mistake.</h2>
   <p>Use the appeal link under the result. Appeals are reviewed by a person. Listings on official sanctions lists can't be appealed with us.</p>
 </div>
@@ -143,6 +146,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);fon
       '<span class="score">score ' + esc(sc) + '/100 · ' + esc(j.status) + '</span></div>' +
       '<div class="vtext">' + esc(TEXT[d] || "") + '</div>' +
       '<div class="addr">' + esc(j.address) + ' on ' + esc(j.chain) + '</div>' +
+      ((j.verified_payee_for || []).length ? '<div class="vp">&#10003; Verified payee of ' + (j.verified_payee_for || []).map(esc).join(", ") +
+        ' <span>(the site published this wallet and signed it)</span></div>' : '') +
       '<div class="bar"><i style="width:' + Math.max(3, Math.min(100, sc)) + '%;background:' + (COLOR[d] || "var(--muted)") + '"></i></div>' +
       (flags ? '<h2>Red flags</h2><ul>' + flags + '</ul>' : '') +
       (reasons ? '<h2>Why</h2><ul>' + reasons + '</ul>' : '') +

@@ -76,6 +76,7 @@ Base URL: https://trust-api-production-e5d50853.up.railway.app
 
 ## Notes
 
+- [Verified payees for sellers](https://github.com/bklee-droid/truststile/blob/main/docs/verified-payees.md): publish signed payout wallets at /.well-known/x402-payees.json; agents then accept them without the new-wallet limit and block a swapped payTo
 - [Free wallet check](https://masstask.com/check): paste a 0x address and see the pre-payment decision (pay / small payments only / block) with reasons; no sign-up, a few checks per day
 - [TrustStile Notes](https://masstask.com/notes): one-minute notes on AI agent payment security
 - [4,980 fake agent skills: what it means for agents that can pay](https://masstask.com/notes/fake-agent-skills-x402): the skills.sh LeaderboardCoup campaign and why payment-time checks matter

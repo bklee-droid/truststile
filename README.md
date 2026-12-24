@@ -48,6 +48,10 @@ asyncio.run(main())
 
 > Formerly `paysentry` (renamed in 0.2.0 to avoid a clash with an unrelated project). `pip install truststile`.
 
+## Sellers: verify your payout wallet
+
+Sell over x402? Publish your payout wallets at `/.well-known/x402-payees.json`, each signed by its wallet. Agents using TrustStile then pay your verified wallet without the new-wallet limit, and block any request to your domain that asks them to pay a different wallet. Setup takes about 5 minutes: [docs/verified-payees.md](docs/verified-payees.md).
+
 ## Use it from an AI assistant (MCP)
 
 TrustStile is also a remote MCP server, so Claude, Cursor and other MCP clients can check a payee before paying, with no install:
