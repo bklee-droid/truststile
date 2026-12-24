@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free crypto wallet risk check for x402 payees · TrustStile</title>
+<meta name="description" content="Paste a 0x wallet address and see what an AI agent's pre-payment check would decide: OFAC and UK sanctions, 1-2 hop exposure, mixers, new-wallet limits. Free, no sign-up.">
+<link rel="canonical" href="https://masstask.com/check">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrustStile by MassTask">
+<meta property="og:title" content="Free wallet risk check: would your AI agent pay this wallet?">
+<meta property="og:description" content="Sanctions lists, 1-2 hop exposure, mixers and new-wallet limits in one check. Free, no sign-up.">
+<meta property="og:url" content="https://masstask.com/check">
+<meta property="og:image" content="https://masstask.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@truststile">
+<meta name="twitter:title" content="Free wallet risk check: would your AI agent pay this wallet?">
+<meta name="twitter:description" content="Sanctions lists, 1-2 hop exposure, mixers and new-wallet limits in one check.">
+<meta name="twitter:image" content="https://masstask.com/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"TrustStile wallet check","url":"https://masstask.com/check",
+ "applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "description":"Free pre-payment risk check for a crypto wallet address: OFAC and UK sanctions, 1-2 hop exposure, mixers, new-wallet limits.",
+ "publisher":{"@type":"Organization","name":"MassTask","url":"https://masstask.com/"}}
+</script>
+<style>
+:root{--bg:#0b0f14;--panel:#11171f;--panel2:#151d27;--line:#222c38;--text:#e6edf3;--muted:#9aa7b4;--dim:#6b7785;
+--ok:#3ddc97;--care:#b6e35a;--warn:#f2b84b;--bad:#ff6b6b;--accent:#3ddc97;
+--mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);padding:16px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700}.brand img{width:26px;height:26px}
+header nav a{color:var(--muted);font-size:15px;margin-left:16px}
+main{padding:44px 0 56px}
+.kicker{color:var(--accent);font:13px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:32px;line-height:1.25;margin:8px 0 10px}
+.lead{color:var(--muted);margin:0 0 24px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input,select{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:15px var(--mono)}
+input{flex:1 1 340px;min-width:0}
+input:focus,select:focus{outline:2px solid rgba(61,220,151,.5);border-color:transparent}
+button{background:var(--accent);color:#06110c;border:0;border-radius:10px;padding:12px 20px;font:600 15px var(--sans);cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}
+.hint{font-size:13.5px;color:var(--dim);margin:10px 0 0}
+.hint button{background:none;color:var(--accent);padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+#out{margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.verdict{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.badge{font:700 14px var(--sans);padding:6px 12px;border-radius:999px;color:#06110c}
+.b-pay{background:var(--ok)}.b-pay_with_care{background:var(--care)}.b-small_payments_only{background:var(--warn)}.b-block{background:var(--bad)}
+.score{font:600 15px var(--mono);color:var(--muted)}
+.vtext{font-size:18px;font-weight:600;margin:14px 0 4px}
+.addr{font:13px var(--mono);color:var(--dim);overflow-wrap:anywhere}
+.bar{height:8px;background:var(--line);border-radius:99px;margin:14px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+h2{font-size:15px;margin:20px 0 8px}
+ul{padding-left:20px;margin:0}li{margin:5px 0;color:var(--muted)}
+li .neg{color:var(--bad)}li .pos{color:var(--ok)}
+.meta{font-size:13px;color:var(--dim);margin-top:16px}
+.err{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.35);border-radius:12px;padding:14px;color:#ffb3b3}
+.cta{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:30px;font-size:15px}
+.cta p{margin:0 0 8px}.cta p:last-child{margin:0}
+code{font:14px var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.faq h2{font-size:17px;margin-top:34px}.faq p{color:var(--muted);margin:6px 0 14px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:14px}
+@media(max-width:600px){h1{font-size:26px}#go{width:100%}select{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="">TrustStile</a>
+<nav><a href="/notes">Notes</a><a href="https://github.com/bklee-droid/truststile">GitHub</a></nav></div></header>
+<main><div class="wrap">
+<div class="kicker">Free wallet check</div>
+<h1>Would your AI agent pay this wallet?</h1>
+<p class="lead">Paste a 0x wallet address. You get the same decision an agent using TrustStile would get before signing an x402 payment, with the reasons. No sign-up.</p>
+
+<form id="f" autocomplete="off">
+  <label for="addr">Wallet address</label>
+  <div class="row">
+    <input id="addr" name="address" placeholder="0x…" spellcheck="false" inputmode="text" maxlength="42" required>
+    <select id="chain" name="chain" aria-label="Network"><option value="base">Base</option><option value="ethereum">Ethereum</option></select>
+    <button id="go" type="submit">Check</button>
+  </div>
+  <p class="hint">Example: <button type="button" id="ex">a Tornado Cash pool (Ethereum)</button>. Limited to a few checks per day per visitor.</p>
+</form>
+
+<div id="out" aria-live="polite"></div>
+
+<div class="cta">
+  <p><strong>Put this check inside your agent.</strong> It runs before the signature and also enforces your per-payment and daily limits.</p>
+  <p><code>pip install truststile</code> · <code>npm install truststile</code> · MCP: <code>io.github.bklee-droid/truststile</code></p>
+  <p><a href="/">How it works</a> · <a href="https://github.com/bklee-droid/truststile">GitHub</a> · <a href="/notes">Notes</a></p>
+</div>
+
+<div class="faq">
+  <h2>What does it check?</h2>
+  <p>The U.S. OFAC SDN and UK sanctions lists, 1-2 hop exposure to listed or blocked wallets, recent deposits into mixers, wallets that are themselves known mixer or scam addresses, shared gas funders, wallet age and security blacklists.</p>
+  <h2>What do the results mean?</h2>
+  <p><strong>Looks OK</strong>: no red flags and some history. <strong>OK, keep amounts modest</strong>: allowed, with some caution. <strong>New wallet: small payments only</strong>: no red flags but little history, so an agent pays at most $2 per payment and $10 a day. <strong>Do not pay</strong>: a real red flag, listed with its reason.</p>
+  <h2>What can't this page do?</h2>
+  <p>It can't catch a swapped payTo address, because that needs the service URL and the agent's payment history; the SDKs and the MCP server do that. A clean result is not proof that a wallet is safe, and these are risk signals, not legal or financial advice.</p>
+  <h2>My wallet is flagged by mistake.</h2>
+  <p>Use the appeal link under the result. Appeals are reviewed by a person. Listings on official sanctions lists can't be appealed with us.</p>
+</div>
+</div></main>
+<footer><div class="wrap">© 2026 MassTask. TrustStile is built by MassTask. We don't ask for personal data; checks are rate limited per visitor.</div></footer>
+
+<script>
+(function(){
+  var API = "https://trust-api-production-e5d50853.up.railway.app/v1/public/check";
+  var f = document.getElementById("f"), addr = document.getElementById("addr"), chainSel = document.getElementById("chain"),
+      go = document.getElementById("go"), out = document.getElementById("out");
+  var LABEL = {pay:"Looks OK", pay_with_care:"OK, keep amounts modest", small_payments_only:"New wallet: small payments only", block:"Do not pay"};
+  var TEXT = {
+    pay:"No red flags, and the wallet has some history.",
+    pay_with_care:"Allowed. Some signals call for caution, so keep amounts modest.",
+    small_payments_only:"No red flags, but little or no history yet. An agent using TrustStile pays at most $2 per payment and $10 per day.",
+    block:"A real red flag was found. An agent using TrustStile would not pay."
+  };
+  var COLOR = {pay:"var(--ok)", pay_with_care:"var(--care)", small_payments_only:"var(--warn)", block:"var(--bad)"};
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function show(html){ out.innerHTML = html; }
+  function err(msg){ show('<div class="err">' + esc(msg) + '</div>'); }
+  function render(j){
+    var d = j.decision, sc = (j.score == null ? 0 : j.score);
+    var reasons = (j.reasons || []).filter(function(r){ return r.text; }).map(function(r){
+      var tag = r.cap != null ? '<span class="neg">limit ' + esc(r.cap) + '</span> ' :
+                (r.delta < 0 ? '<span class="neg">' + esc(r.delta) + '</span> ' : (r.delta > 0 ? '<span class="pos">+' + esc(r.delta) + '</span> ' : ''));
+      return "<li>" + tag + esc(r.text) + "</li>";
+    }).join("");
+    var flags = (j.hard_flags || []).map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("");
+    show('<div class="card">' +
+      '<div class="verdict"><span class="badge b-' + esc(d) + '">' + esc(LABEL[d] || d) + '</span>' +
+      '<span class="score">score ' + esc(sc) + '/100 · ' + esc(j.status) + '</span></div>' +
+      '<div class="vtext">' + esc(TEXT[d] || "") + '</div>' +
+      '<div class="addr">' + esc(j.address) + ' on ' + esc(j.chain) + '</div>' +
+      '<div class="bar"><i style="width:' + Math.max(3, Math.min(100, sc)) + '%;background:' + (COLOR[d] || "var(--muted)") + '"></i></div>' +
+      (flags ? '<h2>Red flags</h2><ul>' + flags + '</ul>' : '') +
+      (reasons ? '<h2>Why</h2><ul>' + reasons + '</ul>' : '') +
+      '<div class="meta">' + esc(j.note) + ' Checks left today: ' + esc(j.checks_left_today) +
+      '. Model ' + esc(j.model) + '. ' + (j.appeal_url ? '<a href="' + esc(j.appeal_url) + '">Flagged by mistake? Appeal</a>' : '') + '</div>' +
+      '</div>');
+  }
+  async function check(a, c){
+    if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { err("Enter a full 0x wallet address (42 characters)."); return; }
+    go.disabled = true; go.textContent = "Checking…"; show('<div class="card"><span class="score">Checking ' + esc(a) + '…</span></div>');
+    try {
+      var r = await fetch(API + "?address=" + encodeURIComponent(a) + "&chain=" + encodeURIComponent(c), {headers:{"Accept":"application/json"}});
+      var j = await r.json().catch(function(){ return {}; });
+      if (!r.ok) { err(j.detail ? (typeof j.detail === "string" ? j.detail : "Invalid input.") : ("The check failed (HTTP " + r.status + "). Please try again.")); return; }
+      render(j);
+      try { history.replaceState(null, "", "?address=" + a + "&chain=" + c); } catch (e) {}
+    } catch (e) { err("Couldn't reach the TrustStile API. Please try again in a moment."); }
+    finally { go.disabled = false; go.textContent = "Check"; }
+  }
+  f.addEventListener("submit", function(e){ e.preventDefault(); check(addr.value.trim(), chainSel.value); });
+  document.getElementById("ex").addEventListener("click", function(){
+    addr.value = "0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936"; chainSel.value = "ethereum"; check(addr.value, "ethereum");
+  });
+  var q = new URLSearchParams(location.search);
+  if (q.get("address")) { addr.value = q.get("address"); if (q.get("chain") === "ethereum") chainSel.value = "ethereum"; check(addr.value.trim(), chainSel.value); }
+})();
+</script>
+</body>
+</html>

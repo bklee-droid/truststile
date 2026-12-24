@@ -55,7 +55,7 @@ NOTES = [
 CTA = """<div class="cta"><h2>TrustStile</h2>
 <p>Free pre-payment risk checks and spending limits for AI agents that pay with x402.</p>
 <p><code>pip install truststile</code> · <code>npm install truststile</code> · MCP: <code>io.github.bklee-droid/truststile</code></p>
-<p><a href="/">Overview</a> · <a href="https://github.com/bklee-droid/truststile">GitHub</a></p></div>"""
+<p><a href="/check">Check a wallet for free</a> · <a href="/">Overview</a> · <a href="https://github.com/bklee-droid/truststile">GitHub</a></p></div>"""
 
 def page(title, desc, url, body, ld, og_type="article"):
     t = html.escape(title); d = html.escape(desc)
@@ -85,7 +85,7 @@ def page(title, desc, url, body, ld, og_type="article"):
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="">TrustStile</a>
-<nav><a href="/notes">Notes</a><a href="https://github.com/bklee-droid/truststile">GitHub</a></nav></div></header>
+<nav><a href="/check">Check a wallet</a><a href="/notes">Notes</a><a href="https://github.com/bklee-droid/truststile">GitHub</a></nav></div></header>
 <main><div class="wrap">
 {body}
 </div></main>

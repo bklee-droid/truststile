@@ -9,6 +9,6 @@
     ] }
   ],
   "redirects": [
-    { "source": "/((?!$|index|notes|llms\\.txt|robots\\.txt|sitemap\\.xml|favicon\\.svg|og\\.png|icon-512\\.png|demo\\.gif).+)", "destination": "/", "permanent": true }
+    { "source": "/((?!$|index|notes|check|llms\\.txt|robots\\.txt|sitemap\\.xml|favicon\\.svg|og\\.png|icon-512\\.png|demo\\.gif).+)", "destination": "/", "permanent": true }
   ]
 }
