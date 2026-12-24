@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify your x402 payout wallet · TrustStile</title>
+<meta name="description" content="Sellers on x402: prove which wallets receive your payments. Publish a signed /.well-known/x402-payees.json file; agents then accept your wallet without new-wallet limits and block a swapped payTo.">
+<link rel="canonical" href="https://masstask.com/verify">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrustStile by MassTask">
+<meta property="og:title" content="Verify your x402 payout wallet">
+<meta property="og:description" content="Prove which wallets receive your x402 payments. Agents accept them without new-wallet limits and block a swapped payTo.">
+<meta property="og:url" content="https://masstask.com/verify">
+<meta property="og:image" content="https://masstask.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@truststile">
+<meta name="twitter:image" content="https://masstask.com/og.png">
+<style>
+:root{--bg:#0b0f14;--panel:#11171f;--panel2:#151d27;--line:#222c38;--text:#e6edf3;--muted:#9aa7b4;--dim:#6b7785;
+--ok:#3ddc97;--warn:#f2b84b;--bad:#ff6b6b;--accent:#3ddc97;
+--mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);padding:16px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700}.brand img{width:26px;height:26px}
+header nav a{color:var(--muted);font-size:15px;margin-left:16px}
+main{padding:44px 0 56px}
+.kicker{color:var(--accent);font:13px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:32px;line-height:1.25;margin:8px 0 10px}
+.lead{color:var(--muted);margin:0 0 10px}
+ul.why{color:var(--muted);margin:0 0 26px;padding-left:20px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px}
+.step h2{font-size:18px;margin:0 0 6px}.step h2 b{color:var(--accent);font-family:var(--mono);margin-right:8px}
+.step p{color:var(--muted);margin:0 0 12px;font-size:15px}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:14.5px var(--mono);flex:1 1 260px;min-width:0}
+.step > input{display:block;width:100%}
+input:focus{outline:2px solid rgba(61,220,151,.5);border-color:transparent}
+button{background:var(--accent);color:#06110c;border:0;border-radius:10px;padding:11px 18px;font:600 15px var(--sans);cursor:pointer}
+button.sec{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button[disabled]{opacity:.55;cursor:not-allowed}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:13px/1.55 var(--mono);color:#cfe3d8;white-space:pre-wrap;word-break:break-all;margin:10px 0 0;position:relative}
+.copy{position:absolute;top:8px;right:8px;padding:4px 10px;font-size:12px}
+.note{font-size:13.5px;color:var(--dim);margin-top:10px}
+.msg{margin-top:12px;font-size:14.5px}
+.okc{color:var(--ok)}.warnc{color:var(--warn)}.badc{color:var(--bad)}
+.res{margin-top:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.res ul{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+code{font:13.5px var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.faq h2{font-size:17px;margin-top:30px}.faq p{color:var(--muted);margin:6px 0 14px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:14px}
+@media(max-width:600px){h1{font-size:26px}.row button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="">TrustStile</a>
+<nav><a href="/check">Check a wallet</a><a href="/notes">Notes</a></nav></div></header>
+<main><div class="wrap">
+<div class="kicker">For x402 sellers</div>
+<h1>Verify your payout wallet</h1>
+<p class="lead">Prove which wallets receive your x402 payments. Agents that check payees with TrustStile then:</p>
+<ul class="why">
+  <li>pay your verified wallet right away, without the new-wallet limit ($2 per payment, $10 a day), and</li>
+  <li>block any request to your domain that asks them to pay a different wallet (a swapped payTo).</li>
+</ul>
+
+<section class="step">
+  <h2><b>1</b>Your domain and wallet</h2>
+  <p>The domain your x402 API runs on (subdomains like <code>api.</code> are covered) and the wallet that receives the payments.</p>
+  <label for="dom">Domain</label><input id="dom" placeholder="shop.example.com" autocomplete="off" spellcheck="false">
+  <label for="wal">Payout wallet</label><input id="wal" placeholder="0x…" maxlength="42" autocomplete="off" spellcheck="false">
+  <label for="mail">Alert email (optional, recommended)</label><input id="mail" placeholder="ops@shop.example.com" autocomplete="off" type="email">
+  <div class="row" style="margin-top:14px"><button id="mk">Make the text to sign</button></div>
+  <div id="m1" class="msg"></div>
+</section>
+
+<section class="step">
+  <h2><b>2</b>Sign it with that wallet</h2>
+  <p>This proves you control the wallet. Nobody, including TrustStile, ever sees your private key.</p>
+  <pre id="txt">Fill in step 1 first.</pre>
+  <div class="row" style="margin-top:12px">
+    <button id="sg" disabled>Sign with my browser wallet</button>
+  </div>
+  <label for="sig">…or paste a signature made elsewhere (personal_sign, e.g. <code>cast wallet sign</code>, viem, eth-account)</label>
+  <input id="sig" placeholder="0x…" autocomplete="off" spellcheck="false">
+  <div id="m2" class="msg"></div>
+</section>
+
+<section class="step">
+  <h2><b>3</b>Publish this file on your domain</h2>
+  <p>Serve it at <code id="path">https://your-domain/.well-known/x402-payees.json</code> (HTTP 200, no redirect).</p>
+  <pre id="file"><button class="copy sec" data-copy="file">Copy</button>{ }</pre>
+  <p class="note">Already verified and adding a wallet? Have a verified wallet approve it (<code>approved_by</code>) so it counts at once: see the <a href="https://github.com/bklee-droid/truststile/blob/main/docs/verified-payees.md#changing-wallets">guide</a>. Otherwise a change waits 48 hours and we email your alert address.</p>
+</section>
+
+<section class="step">
+  <h2><b>4</b>Check it</h2>
+  <p>TrustStile also finds the file by itself the first time an agent pays your domain. Checking now makes it count at once and shows any mistakes.</p>
+  <div class="row"><input id="dom2" placeholder="shop.example.com" autocomplete="off" spellcheck="false"><button id="vf">Check my file</button></div>
+  <div id="m4"></div>
+</section>
+
+<div class="faq">
+  <h2>What if someone breaks into my website?</h2>
+  <p>They could edit the file, but a change that is not approved by one of your verified wallets waits 48 hours, your old wallets keep working meanwhile, and we email your alert address with a link to reject the change. They can't sign for your wallets, so they can't approve their own.</p>
+  <h2>Does verification mean my business is trusted?</h2>
+  <p>It proves the wallet belongs to the domain. Sanctions lists and other red flags still apply to every payment.</p>
+  <h2>Which wallets work?</h2>
+  <p>Any plain (EOA) wallet that can sign a message. Smart-contract wallets (EIP-1271) are not supported yet.</p>
+</div>
+</div></main>
+<footer><div class="wrap">© 2026 MassTask. TrustStile is built by MassTask. <a href="https://github.com/bklee-droid/truststile/blob/main/docs/verified-payees.md">Full guide</a></div></footer>
+
+<script>
+(function(){
+  var API = "https://trust-api-production-e5d50853.up.railway.app/v1/payees";
+  var $ = function(id){ return document.getElementById(id); };
+  var st = {domain:"", address:"", issued:"", message:"", signature:""};
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function say(id, html, cls){ $(id).innerHTML = html ? '<span class="' + (cls||"") + '">' + html + '</span>' : ""; }
+  function normDomain(v){ v = (v||"").trim().toLowerCase(); try { if (v.indexOf("://") > 0) v = new URL(v).hostname; } catch(e){} v = v.split("/")[0].replace(/\.$/, ""); return v.replace(/^www\./, ""); }
+  function detail(j, r){ var d = j && j.detail; if (!d) return "HTTP " + r.status; if (typeof d === "string") return esc(d);
+    if (d.message) return esc(d.message) + (d.errors && d.errors.length ? "<ul>" + d.errors.map(function(e){ return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>" : ""); return "Invalid input."; }
+  function renderFile(){
+    var email = ($("mail").value || "").trim();
+    var doc = {version:1, domain: st.domain || "your-domain"};
+    if (email) doc.contact = email;
+    doc.payees = [{address: st.address || "0x…", networks:["base"], issued_at: st.issued || "YYYY-MM-DD", signature: st.signature || "0x… (from step 2)"}];
+    $("file").innerHTML = '<button class="copy sec" data-copy="file">Copy</button>' + esc(JSON.stringify(doc, null, 2));
+    $("path").textContent = "https://" + (st.domain || "your-domain") + "/.well-known/x402-payees.json";
+  }
+  $("mk").addEventListener("click", async function(){
+    var d = normDomain($("dom").value), a = ($("wal").value || "").trim();
+    if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { say("m1", "Enter the full 0x wallet address.", "badc"); return; }
+    if (!d) { say("m1", "Enter your domain.", "badc"); return; }
+    say("m1", "Preparing…");
+    try {
+      var r = await fetch(API + "/message?domain=" + encodeURIComponent(d) + "&address=" + encodeURIComponent(a));
+      var j = await r.json().catch(function(){ return {}; });
+      if (!r.ok) { say("m1", detail(j, r), "badc"); return; }
+      st = {domain:j.domain, address:a, issued:j.issued_at, message:j.message, signature:""};
+      $("txt").innerHTML = '<button class="copy sec" data-copy="txt">Copy</button>' + esc(j.message);
+      $("sg").disabled = !window.ethereum; $("sig").value = ""; $("dom2").value = j.domain;
+      say("m1", "Done. Now sign the text in step 2." + (window.ethereum ? "" : " (No browser wallet found: sign it elsewhere and paste the signature.)"), "okc");
+      renderFile();
+    } catch (e) { say("m1", "Couldn't reach TrustStile. Please try again.", "badc"); }
+  });
+  $("sg").addEventListener("click", async function(){
+    if (!window.ethereum || !st.message) return;
+    try {
+      var accts = await window.ethereum.request({method:"eth_requestAccounts"});
+      var acct = (accts && accts[0] || "").toLowerCase();
+      if (acct !== st.address.toLowerCase()) { say("m2", "Your wallet is on " + esc(acct) + ". Switch to " + esc(st.address) + " and try again.", "warnc"); return; }
+      var hex = "0x" + Array.from(new TextEncoder().encode(st.message)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+      var sig = await window.ethereum.request({method:"personal_sign", params:[hex, acct]});
+      st.signature = sig; $("sig").value = sig; renderFile();
+      say("m2", "Signed. Copy the file in step 3.", "okc");
+    } catch (e) { say("m2", "Signing was cancelled or failed.", "warnc"); }
+  });
+  $("sig").addEventListener("input", function(){ var v = $("sig").value.trim(); st.signature = /^0x[0-9a-fA-F]{130}$/.test(v) ? v : ""; say("m2", v && !st.signature ? "A signature is 0x followed by 130 hex characters." : (st.signature ? "Signature added to the file." : ""), st.signature ? "okc" : "warnc"); renderFile(); });
+  $("mail").addEventListener("input", renderFile);
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button.copy"); if (!b) return;
+    var t = $(b.getAttribute("data-copy")).textContent.replace(/^Copy/, "");
+    navigator.clipboard && navigator.clipboard.writeText(t).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy"; }, 1500); });
+  });
+  $("vf").addEventListener("click", async function(){
+    var d = normDomain($("dom2").value);
+    if (!d) { $("m4").innerHTML = '<div class="res badc">Enter your domain.</div>'; return; }
+    $("vf").disabled = true; $("m4").innerHTML = '<div class="res">Reading https://' + esc(d) + '/.well-known/x402-payees.json …</div>';
+    try {
+      var r = await fetch(API + "/verify", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({domain:d})});
+      var j = await r.json().catch(function(){ return {}; });
+      if (!r.ok) { $("m4").innerHTML = '<div class="res badc">Not verified: ' + detail(j, r) + '</div>'; return; }
+      var now = new Date().toISOString();
+      var rows = (j.verified || []).map(function(p){ var pend = p.active_from > now;
+        return "<li>" + esc(p.address) + (p.networks && p.networks.length ? " (" + esc(p.networks.join(", ")) + ")" : "") +
+          (pend ? ' <span class="warnc">counts from ' + esc(p.active_from.slice(0,16)) + ' UTC</span>' : ' <span class="okc">verified</span>') + "</li>"; }).join("");
+      var errs = (j.errors || []).map(function(e){ return "<li>" + esc(e) + "</li>"; }).join("");
+      $("m4").innerHTML = '<div class="res"><b class="okc">&#10003; ' + esc(j.domain) + '</b><ul>' + rows + '</ul>' +
+        (j.contact ? '<div class="note">Alerts go to ' + esc(j.contact) + (j.contact_pending ? ' (changing to ' + esc(j.contact_pending) + ' after 48 hours)' : '') + '</div>' : '<div class="note warnc">No alert email in the file: add "contact" to be told about changes.</div>') +
+        (errs ? '<div class="note">Notes:</div><ul>' + errs + '</ul>' : '') +
+        '<div class="note">Check a wallet: <a href="/check?address=' + esc((j.verified[0]||{}).address || "") + '">' + esc((j.verified[0]||{}).address || "") + '</a></div></div>';
+    } catch (e) { $("m4").innerHTML = '<div class="res badc">Couldn\'t reach TrustStile. Please try again.</div>'; }
+    finally { $("vf").disabled = false; }
+  });
+  renderFile();
+})();
+</script>
+</body>
+</html>

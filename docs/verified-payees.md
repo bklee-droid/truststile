@@ -8,6 +8,8 @@ Agents that check payees with TrustStile then:
 
 It takes about 5 minutes and costs nothing. TrustStile never needs your private key: you sign one message with your own wallet.
 
+**Easiest way:** https://masstask.com/verify makes the text, lets you sign it with a browser wallet (MetaMask, Rabby) and builds the file for you. The steps below do the same by hand.
+
 ## 1. Get the text to sign
 
 ```bash
@@ -53,6 +55,7 @@ Serve this at `https://shop.example/.well-known/x402-payees.json` (HTTP 200, no 
 {
   "version": 1,
   "domain": "shop.example",
+  "contact": "ops@shop.example",
   "payees": [
     {
       "address": "0xYourWallet",
@@ -64,11 +67,15 @@ Serve this at `https://shop.example/.well-known/x402-payees.json` (HTTP 200, no 
 }
 ```
 
+- `contact` is optional but recommended: we email it when your wallets change (see below).
 - `networks` is optional (`base`, `ethereum`, `base-sepolia`). Leave it out to cover all of them.
 - List up to 20 wallets. Each needs its own signature.
 - The file at `shop.example` also covers its subdomains (for example `api.shop.example`).
 
-## 4. Ask TrustStile to read it
+## 4. Ask TrustStile to read it (optional)
+
+TrustStile also finds the file by itself the first time an agent pays your domain. Asking now makes it count
+at once and shows any mistakes:
 
 ```bash
 curl -X POST https://trust-api-production-e5d50853.up.railway.app/v1/payees/verify \
@@ -79,10 +86,34 @@ Check the result any time: `GET /v1/payees/shop.example`, or paste your wallet i
 
 ## Changing wallets
 
-Update the file and call `/verify` again. For safety, **changes to an already verified domain take 48 hours
-to count**, and a removed wallet keeps being accepted for those 48 hours. This stops someone who breaks into
-your website from switching your payout wallet instantly. TrustStile re-reads every file once a day; if a file
-stays unreachable for 7 days, its wallets stop counting.
+**Fast way: approve the new wallet with a verified one.** Add an `approved_by` to the new wallet's entry,
+signed by a wallet that is already verified for your domain. Get the text to sign:
+
+```bash
+curl "https://trust-api-production-e5d50853.up.railway.app/v1/payees/approval?domain=shop.example&new_address=0xNew&approver=0xOld&issued_at=2026-12-24"
+```
+
+```json
+{
+  "address": "0xNew",
+  "networks": ["base"],
+  "issued_at": "2026-12-24",
+  "signature": "0x... (signed by 0xNew, as in step 2)",
+  "approved_by": {"address": "0xOld", "signature": "0x... (signed by 0xOld over the approval text)"}
+}
+```
+
+Use the same `issued_at` in both. A co-signed wallet counts as soon as TrustStile reads the file.
+
+**Without approval**, a change to an already verified domain (a new wallet, a removed wallet, or a new
+`contact`) takes 48 hours to count. Your old wallets keep being accepted for those 48 hours, and we email your
+`contact` (both the old and the new address, if it changes) with a link to **reject** the change. Rejecting it
+restores your previous wallets and locks unsigned changes for 7 days.
+
+This is what stops someone who breaks into your website: they can edit the file, but they can't sign for your
+wallets, so they can't approve their own wallet, and you get time and a one-click way to undo it.
+
+TrustStile re-reads every file once a day; if a file stays unreachable for 7 days, its wallets stop counting.
 
 Verification proves that the wallet belongs to the domain. It does not say the business is honest, and sanctions
 and other red flags still apply.
