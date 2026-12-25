@@ -67,8 +67,11 @@ def page(title, desc, url, body, ld, og_type="article"):
 <title>{t} · TrustStile Notes</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#f3f1ea">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/notes/notes.css">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="TrustStile by MassTask">
