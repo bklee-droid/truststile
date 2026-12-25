@@ -138,6 +138,11 @@ h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em;line-height:1.1;margi
 .d{font:700 12px var(--sans);letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border:2px solid currentColor;border-radius:4px}
 .d.pay{color:var(--ok)}.d.care{color:#2f6f8f}.d.small{color:var(--warn)}.d.block{color:var(--bad)}
 
+.sellers{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px;padding:18px 22px;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);color:var(--text)}
+.sellers:hover{text-decoration:none;box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
+.sellers .stamp{transform:rotate(-3deg)}
+.sellers .txt{flex:1 1 380px;color:var(--muted);font-size:15.5px}.sellers .txt b{color:var(--text)}
+.sellers .go{font:600 14px var(--mono);color:var(--accent);white-space:nowrap}
 /* code */
 .code{background:var(--ink);border-radius:var(--r);overflow:hidden}
 .code .tabs{display:flex;border-bottom:1px solid #34404e}
@@ -167,7 +172,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 footer a{color:var(--text)}
 .disc{margin-top:18px;max-width:820px}
 
-@media (prefers-reduced-motion: reduce){.ch:hover{transform:none}}
+@media (prefers-reduced-motion: reduce){.ch:hover,.sellers:hover{transform:none}}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr 1fr}
@@ -295,6 +300,7 @@ footer a{color:var(--text)}
         <div class="n">05 · APPEALS</div>
         <h3>Appeals &amp; verified sellers</h3>
         <p>Every decision returns an appeal link. A wrongly flagged seller files an appeal and we review it within 3 business days; once verified, the seller is cleared. Sanctions hits are never lifted by an appeal.</p>
+        <p style="margin-top:10px"><a href="/verify">Sellers: publish your payout wallet →</a></p>
       </article>
       <article class="card">
         <div class="n">+ LOCAL GUARDRAILS</div>
@@ -306,6 +312,11 @@ footer a{color:var(--text)}
         </ul>
       </article>
     </div>
+    <a class="sellers" href="/verify">
+      <span class="stamp s-ver">For sellers</span>
+      <span class="txt"><b>Selling over x402?</b> Put one file on your website and agents pay your verified wallet without new-wallet limits, and block a swapped payTo. No sign-up.</span>
+      <span class="go">Publish your payout wallet →</span>
+    </a>
   </div>
 </section>
 
@@ -390,6 +401,7 @@ claude mcp add --transport http truststile https://trust-api-production-e5d50853
       <div>© 2026 MassTask. TrustStile is built by MassTask.</div>
       <div>
         <a href="/notes" class="keep-sm">Notes</a> ·
+        <a href="/verify">For sellers</a> ·
         <a href="https://github.com/bklee-droid/truststile/blob/main/APPEALS.md">Appeals</a> ·
         <a href="https://github.com/bklee-droid/truststile/issues/new?template=appeal.yml">File an appeal</a> ·
         <a href="https://x.com/truststile">X</a> ·
