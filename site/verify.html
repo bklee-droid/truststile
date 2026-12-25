@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verify your x402 payout wallet · TrustStile</title>
-<meta name="description" content="Sellers on x402: prove which wallets receive your payments. Publish a signed /.well-known/x402-payees.json file; agents then accept your wallet without new-wallet limits and block a swapped payTo.">
+<title>Publish your x402 payout wallet · TrustStile</title>
+<meta name="description" content="Sellers on x402: put one signed file on your website to show which wallets receive your payments. No sign-up. Agents using TrustStile find it by themselves, pay your wallet without new-wallet limits and block a swapped payTo.">
 <link rel="canonical" href="https://masstask.com/verify">
 <meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrustStile by MassTask">
-<meta property="og:title" content="Verify your x402 payout wallet">
-<meta property="og:description" content="Prove which wallets receive your x402 payments. Agents accept them without new-wallet limits and block a swapped payTo.">
+<meta property="og:title" content="Publish your x402 payout wallet: one file, no sign-up">
+<meta property="og:description" content="Put one signed file on your website. Agents find it by themselves, pay your wallet without new-wallet limits and block a swapped payTo.">
 <meta property="og:url" content="https://masstask.com/verify">
 <meta property="og:image" content="https://masstask.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,6 +34,8 @@ main{padding:44px 0 56px}
 .kicker{color:var(--accent);font:13px var(--mono);letter-spacing:.04em;text-transform:uppercase}
 h1{font-size:32px;line-height:1.25;margin:8px 0 10px}
 .lead{color:var(--muted);margin:0 0 10px}
+.nosign{background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.3);border-radius:12px;padding:12px 16px;margin:6px 0 16px;color:var(--text);font-size:15.5px}
+.opt{color:var(--dim);font-weight:400;font-size:15px}
 ul.why{color:var(--muted);margin:0 0 26px;padding-left:20px}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px}
 .step h2{font-size:18px;margin:0 0 6px}.step h2 b{color:var(--accent);font-family:var(--mono);margin-right:8px}
@@ -64,8 +66,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);fon
 <nav><a href="/check">Check a wallet</a><a href="/notes">Notes</a></nav></div></header>
 <main><div class="wrap">
 <div class="kicker">For x402 sellers</div>
-<h1>Verify your payout wallet</h1>
-<p class="lead">Prove which wallets receive your x402 payments. Agents that check payees with TrustStile then:</p>
+<h1>Publish your payout wallet</h1>
+<p class="nosign"><b>No sign-up. Nothing to register.</b> You put one file on your own website, and agents that check payees with TrustStile find it by themselves the first time they pay you. This page just helps you make that file.</p>
+<p class="lead">Once the file is on your website, those agents:</p>
 <ul class="why">
   <li>pay your verified wallet right away, without the new-wallet limit ($2 per payment, $10 a day), and</li>
   <li>block any request to your domain that asks them to pay a different wallet (a swapped payTo).</li>
@@ -94,15 +97,15 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);fon
 </section>
 
 <section class="step">
-  <h2><b>3</b>Publish this file on your domain</h2>
-  <p>Serve it at <code id="path">https://your-domain/.well-known/x402-payees.json</code> (HTTP 200, no redirect).</p>
+  <h2><b>3</b>Put this file on your website</h2>
+  <p>Upload it to your own server so it is served at <code id="path">https://your-domain/.well-known/x402-payees.json</code> (HTTP 200, no redirect).</p>
   <pre id="file"><button class="copy sec" data-copy="file">Copy</button>{ }</pre>
   <p class="note">Already verified and adding a wallet? Have a verified wallet approve it (<code>approved_by</code>) so it counts at once: see the <a href="https://github.com/bklee-droid/truststile/blob/main/docs/verified-payees.md#changing-wallets">guide</a>. Otherwise a change waits 48 hours and we email your alert address.</p>
 </section>
 
 <section class="step">
-  <h2><b>4</b>Check it</h2>
-  <p>TrustStile also finds the file by itself the first time an agent pays your domain. Checking now makes it count at once and shows any mistakes.</p>
+  <h2><b>4</b>Check it <span class="opt">(optional)</span></h2>
+  <p>You can stop at step 3: TrustStile finds the file by itself the first time an agent pays your domain. Press the button only if you want to see now that the file is correct.</p>
   <div class="row"><input id="dom2" placeholder="shop.example.com" autocomplete="off" spellcheck="false"><button id="vf">Check my file</button></div>
   <div id="m4"></div>
 </section>

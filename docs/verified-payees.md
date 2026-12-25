@@ -1,5 +1,8 @@
 # Verified payees (for sellers)
 
+**No sign-up. Nothing to register.** You put one signed file on your own website; agents that check payees
+with TrustStile find it by themselves the first time they pay you.
+
 If you sell an API or service over x402, you can prove which wallets receive your payments.
 Agents that check payees with TrustStile then:
 
@@ -8,7 +11,7 @@ Agents that check payees with TrustStile then:
 
 It takes about 5 minutes and costs nothing. TrustStile never needs your private key: you sign one message with your own wallet.
 
-**Easiest way:** https://masstask.com/verify makes the text, lets you sign it with a browser wallet (MetaMask, Rabby) and builds the file for you. The steps below do the same by hand.
+**Easiest way:** https://masstask.com/verify makes the text, lets you sign it with a browser wallet (MetaMask, Rabby) and builds the file for you; you then upload it to your website. The steps below do the same by hand.
 
 ## 1. Get the text to sign
 

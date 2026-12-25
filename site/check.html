@@ -110,7 +110,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);fon
   <h2>What can't this page do?</h2>
   <p>It can't catch a swapped payTo address, because that needs the service URL and the agent's payment history; the SDKs and the MCP server do that. A clean result is not proof that a wallet is safe, and these are risk signals, not legal or financial advice.</p>
   <h2>I sell over x402. How do I get "Verified payee"?</h2>
-  <p>Publish your payout wallets at <code>/.well-known/x402-payees.json</code> on your domain, each signed by its wallet. Agents that pay your domain then accept your wallet without the new-wallet limit, and a swapped payTo is blocked. <a href="/verify">Verify your wallet</a> (about 5 minutes, you can sign with MetaMask or Rabby).</p>
+  <p>Put one file, <code>/.well-known/x402-payees.json</code>, on your website with your payout wallets, each signed by its wallet. No sign-up: TrustStile finds it by itself. Agents that pay your domain then accept your wallet without the new-wallet limit, and a swapped payTo is blocked. <a href="/verify">Make the file</a> (about 5 minutes, you can sign with MetaMask or Rabby).</p>
   <h2>My wallet is flagged by mistake.</h2>
   <p>Use the appeal link under the result. Appeals are reviewed by a person. Listings on official sanctions lists can't be appealed with us.</p>
 </div>
