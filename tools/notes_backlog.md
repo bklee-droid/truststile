@@ -21,3 +21,5 @@ Mark a topic [x] with the slug once its note is published.
 - [ ] Five rules for running an agent wallet
 - [ ] The x402 payment flow in one picture: what each 402 field means
 - [ ] Sanctions screening right before payment (general explainer, not legal advice)
+- [ ] Agents should bring proof: signed check receipts (what a receipt shows, how to verify it, tamper-evident vs tamper-proof)
+- [ ] After the payment: what an agent payment audit trail should record (request URL, check result, amount, payTo, tx hash) -> ProofLog plan
