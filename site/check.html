@@ -147,7 +147,7 @@ footer{border-top:1.5px solid var(--line);padding:26px 0 40px;color:var(--dim);f
     var flags = (j.hard_flags || []).map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("");
     show('<div class="card">' +
       '<div class="verdict"><span class="badge b-' + esc(d) + '">' + esc(LABEL[d] || d) + '</span>' +
-      '<span class="score">score ' + esc(sc) + '/100 · ' + esc(j.status) + '</span></div>' +
+      '<span class="score">score ' + esc(sc) + '/100 · ' + esc(d === "small_payments_only" ? "NEW WALLET" : j.status) + '</span></div>' +
       '<div class="vtext">' + esc(TEXT[d] || "") + '</div>' +
       '<div class="addr">' + esc(j.address) + ' on ' + esc(j.chain) + '</div>' +
       ((j.verified_payee_for || []).length ? '<div class="vp">&#10003; Verified payee of ' + (j.verified_payee_for || []).map(esc).join(", ") +
