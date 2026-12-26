@@ -145,9 +145,9 @@ The address is blocked for your agent right away. With `share_blocklist=True` (t
 |---|---|---|
 | Monthly calls | 1,000 | **50,000** |
 | Spending limits, lists, security blacklists | ✓ | ✓ |
+| payTo swap detection (payee swapped on a known service) | ✓ | ✓ |
 | Community blocklist (direct) | ✓ | ✓ |
 | Entity graph: linked wallets and domains, serial-scammer chains | – | ✓ |
-| Anomaly detection (payee swapped on a known service) | – | ✓ |
 
 `telemetry="hashed"` sends hashed payee and payer, a coarse amount bucket, and the outcome. It sends no tx hash, no exact amount and no URL. Be aware that a hash of a public address is pseudonymous, not anonymous. Hashed reports can't be verified on-chain, so they never change anyone's score. They count toward contributor status at 20 reports per 30 days.
 

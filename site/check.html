@@ -139,8 +139,9 @@ footer{border-top:1.5px solid var(--line);padding:26px 0 40px;color:var(--dim);f
   function render(j){
     var d = j.decision, sc = (j.score == null ? 0 : j.score);
     var reasons = (j.reasons || []).filter(function(r){ return r.text; }).map(function(r){
-      var tag = r.cap != null ? '<span class="neg">limit ' + esc(r.cap) + '</span> ' :
-                (r.delta < 0 ? '<span class="neg">' + esc(r.delta) + '</span> ' : (r.delta > 0 ? '<span class="pos">+' + esc(r.delta) + '</span> ' : ''));
+      var tag = r.cap ? '<span class="neg" title="score limit">&#9660; limit</span> ' :
+                (r.delta < 0 ? '<span class="neg" title="lowers the score">&#9660;</span> ' :
+                 (r.delta > 0 ? '<span class="pos" title="raises the score">&#9650;</span> ' : ''));
       return "<li>" + tag + esc(r.text) + "</li>";
     }).join("");
     var flags = (j.hard_flags || []).map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("");
