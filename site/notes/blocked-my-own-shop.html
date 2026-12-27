@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My payment-safety tool blocked my own shop · TrustStile Notes</title>
+<meta name="description" content="TrustStile told an AI agent not to pay me. Every shop on shared hosting looked like one seller. What went wrong, the fix, and three tips for x402 sellers.">
+<link rel="canonical" href="https://masstask.com/notes/blocked-my-own-shop">
+<meta name="theme-color" content="#f3f1ea">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/notes/notes.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TrustStile by MassTask">
+<meta property="og:title" content="My payment-safety tool blocked my own shop">
+<meta property="og:description" content="TrustStile told an AI agent not to pay me. Every shop on shared hosting looked like one seller. What went wrong, the fix, and three tips for x402 sellers.">
+<meta property="og:url" content="https://masstask.com/notes/blocked-my-own-shop">
+<meta property="og:image" content="https://masstask.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@truststile">
+<meta name="twitter:title" content="My payment-safety tool blocked my own shop">
+<meta name="twitter:description" content="TrustStile told an AI agent not to pay me. Every shop on shared hosting looked like one seller. What went wrong, the fix, and three tips for x402 sellers.">
+<meta name="twitter:image" content="https://masstask.com/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "My payment-safety tool blocked my own shop", "description": "TrustStile told an AI agent not to pay me. Every shop on shared hosting looked like one seller. What went wrong, the fix, and three tips for x402 sellers.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "url": "https://masstask.com/notes/blocked-my-own-shop", "image": "https://masstask.com/og.png", "author": {"@type": "Organization", "name": "MassTask", "url": "https://masstask.com/"}, "publisher": {"@type": "Organization", "name": "MassTask", "url": "https://masstask.com/"}, "mainEntityOfPage": "https://masstask.com/notes/blocked-my-own-shop"}</script>
+<style>main h2{font-size:24px;line-height:1.25;letter-spacing:-.015em;margin:34px 0 10px}.sources h2,.cta h2{font-size:15px;margin:0 0 8px;letter-spacing:0}.tw{overflow-x:auto;margin:0 0 18px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--soft)}th{border-bottom:1.5px solid var(--line)}</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="">TrustStile</a>
+<nav><a href="/check">Check a wallet</a><a href="/notes">Notes</a><a href="https://github.com/bklee-droid/truststile">GitHub</a></nav></div></header>
+<main><div class="wrap">
+<div class="kicker">Note</div><h1>My payment-safety tool blocked my own shop</h1><div class="meta"><time datetime="2026-12-27">2026-12-27</time> · 3 min read</div>
+<p>I build TrustStile, a free check that AI agents run before they pay someone over x402. This weekend I became a seller myself. The first thing my own tool did was refuse to pay me.</p>
+<h2>What happened</h2>
+<p>My shop is a small API. It tells an agent whether a Korean cosmetics company has an official registration record. I put it on Railway and asked an AI agent to make a test purchase with testnet money.</p>
+<p>Before signing, the agent ran TrustStile on my wallet. The answer was “Do NOT pay”, with this reason: “this service is usually paid to a different wallet (possible address swap)”.</p>
+<p>The service was a few minutes old. It had no usual wallet.</p>
+<h2>The cause</h2>
+<p>We repeated the check with two addresses that don’t exist. A made-up <code>.up.railway.app</code> address was blocked too. A made-up <code>.com</code> address was not.</p>
+<p>TrustStile shortens a web address to its registered domain, so <code>api.shop.com</code> becomes <code>shop.com</code>. That is right for a normal site. On shared hosting it is wrong: every shop on Railway became <code>railway.app</code>. My wallet was being compared with the wallets of strangers.</p>
+<div class="tw"><table><thead><tr><th>Address</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td><code>shop-a.up.railway.app</code></td><td><code>railway.app</code></td><td><code>shop-a.up.railway.app</code></td></tr>
+<tr><td><code>shop-b.vercel.app</code></td><td><code>vercel.app</code></td><td><code>shop-b.vercel.app</code></td></tr>
+<tr><td><code>api.shop.com</code></td><td><code>shop.com</code></td><td><code>shop.com</code></td></tr>
+</tbody></table></div>
+<p>The same mistake also worked the other way. A brand-new shop could get credit for the age of <code>railway.app</code>. That helps a scammer, so I consider it the worse half of the bug.</p>
+<h2>The fix</h2>
+<p>The Public Suffix List has a section for hosts like <code>vercel.app</code> and <code>workers.dev</code>, where each customer is a separate site. Our library ignores that section unless you turn it on. I turned it on and added hosts that were missing from our copy, including Railway.</p>
+<p>TrustStile now treats each customer of a shared host as its own seller, and gives no credit for the host’s age. I then reloaded 50,000 listings from the x402 Bazaar. My shop is no longer blocked. A different wallet on a known seller’s address still is.</p>
+<p>I don’t know how many honest sellers saw a wrong block before this. If you were one of them, I’m sorry. Please <a href="https://github.com/bklee-droid/truststile/issues/new?template=appeal.yml">file an appeal</a> if anything still looks wrong.</p>
+<h2>If you sell over x402</h2>
+<ul>
+<li><strong>Buy from yourself.</strong> My first real purchase failed because the browser payment page dropped the <code>?name=</code> part of the address. No money moved, and I would not have found it by testing only with an agent.</li>
+<li><strong>Use your own domain.</strong> Your reputation should not depend on your neighbours.</li>
+<li><strong>Publish your payout wallet.</strong> Sign one file, put it on your site, and TrustStile finds it the first time an agent checks you. The steps are at <a href="/verify">masstask.com/verify</a>.</li>
+</ul>
+<h2>The shop</h2>
+<p>The API is live at <a href="https://kbeauty.masstask.com">kbeauty.masstask.com</a>. It costs $0.02 in USDC on Base, and nothing if there is no record. It knows 57 English brand names, such as COSRX, Anua and Laneige, and which Korean company is behind each one.</p>
+<p>So far the only paying customer is me. I’ll write again when that changes, or when I learn why it didn’t.</p>
+<div class="sources"><h2>Sources</h2><ul><li><a href="https://publicsuffix.org/">Public Suffix List</a></li><li><a href="https://github.com/bklee-droid/truststile/blob/main/docs/verified-payees.md">TrustStile: verified payees for sellers</a></li></ul></div><div class="cta"><h2>TrustStile</h2>
+<p>Free pre-payment risk checks and spending limits for AI agents that pay with x402.</p>
+<p><code>pip install truststile</code> · <code>npm install truststile</code> · MCP: <code>io.github.bklee-droid/truststile</code></p>
+<p><a href="/check">Check a wallet for free</a> · <a href="/">Overview</a> · <a href="https://github.com/bklee-droid/truststile">GitHub</a></p></div>
+</div></main>
+<footer><div class="wrap">© 2026 MassTask. TrustStile is built by MassTask. Notes are short and dated; check the linked sources for updates.</div></footer>
+</body>
+</html>
