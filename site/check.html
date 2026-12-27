@@ -40,9 +40,9 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:760px;margin:0 auto;padding:0 22px}
 header{border-bottom:1.5px solid var(--line);padding:16px 0}
-header .wrap{display:flex;justify-content:space-between;align-items:center}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800;font-size:18px}.brand img{width:26px;height:26px}
-header nav a{color:var(--text);font:14px var(--mono);margin-left:18px}
+header nav{display:flex;gap:18px}header nav a{color:var(--text);font:14px var(--mono);white-space:nowrap}
 main{padding:44px 0 56px}
 .kicker{color:var(--accent);font:13px var(--mono);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
 h1{font-size:32px;line-height:1.25;margin:8px 0 10px}
